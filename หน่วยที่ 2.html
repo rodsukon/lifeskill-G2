@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สื่อการสอนต้านทุจริต ป.2</title>
+    <!-- Google Fonts: Mali (สำหรับหัวข้อน่ารักๆ) และ Mali (สำหรับเนื้อหาที่อ่านง่าย) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Mali:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --primary: #FF7B54;
+            --primary-light: #FFB4A2;
+            --secondary: #6C5CE7;
+            --success: #2ECC71;
+            --danger: #FF7675;
+            --warning: #F1C40F;
+            --bg-color: #FFF9F3;
+            --text-dark: #2C3E50;
+            --text-muted: #7F8C8D;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mali', sans-serif;
+            background-color: #F0E5D8;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Slide Viewer Container */
+        .slide-viewer {
+            width: 100%;
+            max-width: 1100px;
+            aspect-ratio: 16 / 9;
+            background-color: var(--bg-color);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 8px solid #FFF;
+        }
+
+        /* Individual Slides Wrapper */
+        .slides-container {
+            flex-grow: 1;
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Slide Styling */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            transform: scale(0.98);
+            display: flex;
+            flex-direction: column;
+            padding: 40px 60px;
+            box-sizing: border-box;
+            justify-content: space-between;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            z-index: 10;
+        }
+
+        /* Font Styles */
+        h1, h2, h3, .slide-title {
+            font-family: 'Mali', cursive;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Layout Types */
+        
+        /* 1. Cover Slide */
+        .slide-cover {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100%;
+            gap: 15px;
+            background: radial-gradient(circle, #FFFDF9 0%, #FFF2E2 100%);
+        }
+
+        .cover-badge {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 123, 84, 0.3);
+            animation: bounce 2s infinite;
+        }
+
+        .cover-title {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            color: var(--primary);
+            text-shadow: 3px 3px 0px #FFEBE5;
+            margin-bottom: 5px;
+        }
+
+        .cover-subtitle-box {
+            background: white;
+            padding: 12px 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 2px dashed var(--primary-light);
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 5px;
+        }
+
+        .cover-subtitle-box span {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .cover-bullets {
+            display: flex;
+            gap: 30px;
+            margin-top: 5px;
+        }
+
+        .cover-bullet {
+            background-color: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-left: 5px solid var(--success);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        /* 2. Standard Layout (Split Left/Right) */
+        .slide-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px dashed var(--primary-light);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .slide-title-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slide-title-area i {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+
+        .slide-title {
+            font-size: 2.3rem;
+        }
+
+        .slide-badge {
+            background-color: var(--primary-light);
+            color: #D35400;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .slide-content-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        /* Left Content Text & Lists */
+        .text-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .text-lead {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--secondary);
+            line-height: 1.4;
+        }
+
+        .bullet-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .bullet-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border-left: 5px solid var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .bullet-item.positive {
+            border-left-color: var(--success);
+        }
+
+        .bullet-item.negative {
+            border-left-color: var(--danger);
+        }
+
+        .bullet-item i {
+            margin-top: 4px;
+            font-size: 1.2rem;
+        }
+
+        .bullet-item.positive i {
+            color: var(--success);
+        }
+
+        .bullet-item.negative i {
+            color: var(--danger);
+        }
+
+        /* Cartoon Illustration Container */
+        .illustration-container {
+            background: #FFFDFC;
+            border-radius: 24px;
+            height: 100%;
+            min-height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+            border: 5px solid white;
+            overflow: hidden;
+        }
+
+        .illustration-container svg {
+            width: 90%;
+            height: 90%;
+            max-height: 280px;
+        }
+
+        /* Quote Bubble Box */
+        .quote-box {
+            background: #FFF2CC;
+            border: 2px dashed #D5A6BD;
+            border-radius: 15px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .quote-box i {
+            font-size: 1.4rem;
+            color: #C27BA0;
+        }
+
+        .quote-box p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #741B47;
+        }
+
+        /* Scenario Cards for Bad vs Good Examples */
+        .scenario-box {
+            background: white;
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border-left: 8px solid var(--primary);
+        }
+
+        .scenario-box.good {
+            border-left-color: var(--success);
+            background-color: #F4FDF7;
+        }
+
+        .scenario-box.bad {
+            border-left-color: var(--danger);
+            background-color: #FFF5F5;
+        }
+
+        .scenario-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .scenario-box.good .scenario-title { color: #1E8449; }
+        .scenario-box.bad .scenario-title { color: #C0392B; }
+
+        .scenario-desc {
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        /* Summary Slide Layout */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 10px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            border-top: 8px solid var(--primary);
+        }
+
+        .summary-card.hw {
+            border-top-color: var(--primary);
+        }
+
+        .summary-card.duty {
+            border-top-color: var(--secondary);
+        }
+
+        .summary-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .summary-list li {
+            font-size: 1.05rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary-list li i {
+            color: var(--success);
+        }
+
+        /* Q&A Interactive Cards */
+        .qa-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto auto;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .qa-card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            border-left: 5px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.2s;
+        }
+
+        .qa-card:hover {
+            transform: translateY(-2px);
+            background-color: #F8F7FF;
+        }
+
+        .qa-number {
+            background-color: var(--secondary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Mali', cursive;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .qa-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* 4. CONTROLLER / NAVIGATION BAR */
+        .slide-controls {
+            height: 70px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-top: 1px solid #F1F2F6;
+            z-index: 100;
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(255, 123, 84, 0.2);
+        }
+
+        .btn-nav:hover {
+            background-color: #E05A36;
+            transform: translateY(-2px);
+        }
+
+        .btn-nav:disabled {
+            background-color: #DCDDE1;
+            color: #A0A5A9;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .slide-indicators {
+            display: flex;
+            gap: 10px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #E2E8F0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .indicator.active {
+            background-color: var(--primary);
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        /* Progress Bar on top of controls */
+        .progress-bar-container {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #EDF2F7;
+            z-index: 101;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary);
+            width: 10%;
+            transition: width 0.3s ease;
+        }
+
+        /* Helper Styles & Keyframes */
+        .badge-success {
+            background-color: rgba(46, 204, 113, 0.15);
+            color: #27AE60;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .badge-danger {
+            background-color: rgba(255, 118, 117, 0.15);
+            color: #C0392B;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .slide-content-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .illustration-container {
+                min-height: 200px;
+                height: 200px;
+            }
+            .slide-viewer {
+                aspect-ratio: auto;
+                height: 650px;
+            }
+            .slide {
+                padding: 20px 30px;
+            }
+            .cover-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-viewer">
+        <div class="slides-container">
+
+            <!-- SLIDE 1: หน้าปก -->
+            <div class="slide active" id="slide-1">
+                <div class="slide-cover">
+                    <div class="cover-badge">ต้านทุจริตศึกษา ชั้นประถมศึกษาปีที่ 2</div>
+                    <h1 class="cover-title">🌈 ความละอายและไม่ทน<br>ต่อการทุจริต 🌈</h1>
+                    
+                    <div class="cover-subtitle-box">
+                        <span>📝 เรื่องที่ 1 : การทำการบ้าน</span>
+                        <span>🧹 เรื่องที่ 2 : การทำเวร</span>
+                    </div>
+
+                    <div class="cover-bullets" style="margin-bottom: 15px;">
+                        <div class="cover-bullet">✨ เด็กดี มีความรับผิดชอบ</div>
+                        <div class="cover-bullet">✨ ซื่อสัตย์ ไม่เอาเปรียบผู้อื่น</div>
+                    </div>
+
+                    <!-- Cartoon SVG: สัญลักษณ์โรงเรียนและสายรุ้งแสนสุข -->
+                    <div style="width: 100%; max-width: 320px; height: 160px; display: flex; justify-content: center; align-items: center; animation: float 3s ease-in-out infinite;">
+                        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Rainbow -->
+                            <path d="M 50,180 A 150,150 0 0,1 350,180" fill="none" stroke="#FF7675" stroke-width="12"/>
+                            <path d="M 70,180 A 130,130 0 0,1 330,180" fill="none" stroke="#F1C40F" stroke-width="12"/>
+                            <path d="M 90,180 A 110,110 0 0,1 310,180" fill="none" stroke="#2ECC71" stroke-width="12"/>
+                            <path d="M 110,180 A 90,90 0 0,1 290,180" fill="none" stroke="#74B9FF" stroke-width="12"/>
+                            <!-- Sun -->
+                            <circle cx="330" cy="60" r="25" fill="#FF7B54" />
+                            <path d="M 330,25 L 330,15 M 330,95 L 330,105 M 295,60 L 305,60 M 355,60 L 365,60" stroke="#FF7B54" stroke-width="4" stroke-linecap="round" />
+                            <!-- Cute faces on sun -->
+                            <circle cx="323" cy="55" r="3" fill="#FFF" />
+                            <circle cx="337" cy="55" r="3" fill="#FFF" />
+                            <path d="M 326,65 Q 330,69 334,65" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" />
+                            <!-- Clouds -->
+                            <path d="M 30,180 Q 40,150 70,160 Q 90,140 110,160 Q 130,150 140,180 Z" fill="#E2E8F0" />
+                            <path d="M 260,180 Q 270,150 300,160 Q 320,140 340,160 Q 360,150 370,180 Z" fill="#E2E8F0" />
+                            <!-- Happy School House -->
+                            <rect x="150" y="110" width="100" height="70" rx="10" fill="#6C5CE7" />
+                            <polygon points="140,115 200,65 260,115" fill="#FF7B54" />
+                            <rect x="185" y="145" width="30" height="35" rx="5" fill="#FFF" />
+                            <circle cx="192" cy="160" r="3" fill="#6C5CE7" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: ความหมายของการทำการบ้าน -->
+            <div class="slide" id="slide-2">
+                <div class="slide-header">
+                    <div class="slide-title-area">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                        <h2 class="slide-title">ความหมายของ "การทำการบ้าน"</h2>
+                    </div>
+                    <span class="slide-badge">เรียนรู้ร่วมกัน</span>
+                </div>
+                <div class="slide-content-grid">
+                    <div class="text-content">
+                        <p class="text-lead">📝 การทำการบ้าน คือ การทำงานที่คุณครูมอบหมายให้เสร็จเรียบร้อยด้วยตนเอง ด้วยความตั้งใจและไม่ลอกคำตอบของคนอื่น</p>
+                        <div class="bullet-container">
+                            <div class="bullet-item positive">
+                                <i class="fa-solid fa-brain"></i>
+                                <span><strong>ได้ฝึกคิด:</strong><br> สมองของเราได้เรียนรู้และเก่งขึ้นในทุกๆ วัน</span>
+                            </div>
+                            <div class="bullet-item positive">
+                                <i class="fa-solid fa-list-check"></i>
+                                <span><strong>ได้ฝึกความรับผิดชอบ:</strong><br> จัดการเวลาและทำงานให้สำเร็จ</span>
+                            </div>
+                            <div class="bullet-item positive">
+                                <i class="fa-solid fa-face-smile-beam"></i>
+                                <span><strong>ภูมิใจในตัวเอง:</strong><br> ได้คะแนนและความรู้มาจากฝีมือเราเองจริงๆ</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="illustration-container">
+                        <!-- Cartoon SVG: สมุดหนังสือหน้ายิ้มถือดินสอแสนสดใส -->
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="animation: float 3s ease-in-out infinite;">
+                            <!-- Book Background Shadow -->
+                            <rect x="35" y="35" width="125" height="145" rx="15" fill="#FFEBE5" />
+                            <!-- The Book -->
+                            <rect x="30" y="30" width="120" height="140" rx="12" fill="#FF7B54" />
+                            <!-- White Pages inside Book -->
+                            <rect x="45" y="35" width="100" height="130" rx="8" fill="#FFFFFF" />
+                            <!-- Lines in the book -->
+                            <line x1="60" y1="60" x2="130" y2="60" stroke="#DFE6E9" stroke-width="4" stroke-linecap="round" />
+                            <line x1="60" y1="80" x2="130" y2="80" stroke="#DFE6E9" stroke-width="4" stroke-linecap="round" />
+                            <line x1="60" y1="100" x2="110" y2="100" stroke="#DFE6E9" stroke-width="4" stroke-linecap="round" />
+                            <!-- Cute Face on Book -->
+                            <circle cx="75" cy="130" r="6" fill="#2C3E50" />
+                            <circle cx="105" cy="130" r="6" fill="#2C3E50" />
+                            <path d="M 83,142 Q 90,150 97,142" fill="none" stroke="#2C3E50" stroke-width="4" stroke-linecap="round" />
+                            <!-- Rosy Cheeks -->
+                            <circle cx="65" cy="138" r="5" fill="#FFB4A2" opacity="0.6" />
+                            <circle cx="115" cy="138" r="5" fill="#FFB4A2" opacity="0.6" />
+                            <!-- Sparkle Star -->
+                            <path d="M 140,25 L 143,33 L 151,33 L 145,38 L 147,46 L 140,41 L 133,46 L 135,38 L 129,33 L 137,33 Z" fill="#F1C40F" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: ตัวอย่างสถานการณ์ที่ดีของการทำการบ้าน -->
+            <div class="slide" id="slide-3">
+                <div class="slide-header">
+                    <div class="slide-title-area">
+                        <i class="fa-solid fa-circle-check" style="color: var(--success);"></i>
+                        <h2 class="slide-title">ตัวอย่างสถานการณ์จริง</h2>
+                    </div>
+                    <span class="badge-success"><i class="fa-solid fa-thumbs-up"></i> ตัวอย่างที่ดี</span>
+                </div>
+                <div class="slide-content-grid">
+                    <div class="text-content">
+                        <div class="scenario-box good">
+                            <div class="scenario-title">👩‍🦰 เรื่องราวของ "น้องมีนา"</div>
+                            <p class="scenario-desc">น้องมีนาได้รับการบ้านคณิตศาสตร์แสนยาก แม้จะมีบางข้อที่ทำไม่ได้ แต่น้องมีนาก็<strong>ตั้งใจลองคิดและฝึกทำด้วยตัวเองก่อน</strong> จากนั้นจึงค่อยไปถามเคล็ดลับจากคุณพ่อคุณแม่ จนในที่สุดก็ส่งการบ้านเสร็จด้วยตัวเองเก่งมาก!</p>
+                        </div>
+                        <div class="quote-box">
+                            <i class="fa-solid fa-comment-dots"></i>
+                            <p>"ตั้งใจทำเองด้วยความซื่อสัตย์ เราจะเก่งขึ้นแน่นอน!"</p>
+                        </div>
+                    </div>
+                    <div class="illustration-container">
+                        <!-- Cartoon SVG: เด็กหญิงน้องมีนากำลังทำการบ้านและหลอดไฟปิ๊งไอเดีย -->
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background Circles -->
+                            <circle cx="100" cy="100" r="85" fill="#E8F8F5" />
+                            <!-- Desk -->
+                            <rect x="20" y="150" width="160" height="30" fill="#E67E22" rx="5" />
+                            <!-- Open Notebook -->
+                            <rect x="50" y="125" width="100" height="40" rx="3" fill="#FFF" stroke="#BDC3C7" stroke-width="2"/>
+                            <line x1="100" y1="125" x2="100" y2="165" stroke="#7F8C8D" stroke-width="2" />
+                            <!-- Meena Face & Hair -->
+                            <path d="M 60,110 Q 100,50 140,110 Z" fill="#3D3D3D" /> <!-- Back hair -->
+                            <circle cx="100" cy="110" r="32" fill="#FFD2B2" /> <!-- Face -->
+                            <path d="M 60,105 Q 100,85 140,105" fill="none" stroke="#3D3D3D" stroke-width="8" stroke-linecap="round" /> <!-- Front bangs -->
+                            <!-- Eyes & Smile -->
+                            <circle cx="90" cy="110" r="4" fill="#3D3D3D" />
+                            <circle cx="110" cy="110" r="4" fill="#3D3D3D" />
+                            <path d="M 95,122 Q 100,128 105,122" fill="none" stroke="#FF7B54" stroke-width="3" stroke-linecap="round" />
+                            <!-- Body & Clothes -->
+                            <path d="M 75,142 L 125,142 L 135,170 L 65,170 Z" fill="#2ECC71" /> <!-- Shirt -->
+                            <rect x="94" y="142" width="12" height="10" fill="#FFD2B2" /> <!-- Neck -->
+                            <!-- Glowing Bulb Idea (Top-Right) -->
+                            <g transform="translate(130, 40) scale(0.8)">
+                                <circle cx="30" cy="30" r="18" fill="#F1C40F" />
+                                <rect x="25" y="45" width="10" height="8" fill="#BDC3C7" />
+                                <line x1="30" y1="5" x2="30" y2="10" stroke="#F1C40F" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="15" y1="15" x2="20" y2="20" stroke="#F1C40F" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="45" y1="15" x2="40" y2="20" stroke="#F1C40F" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M 23,30 L 37,30" stroke="#FFF" stroke-width="2"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: ตัวอย่างที่ไม่ดีของการทำการบ้าน -->
+            <div class="slide" id="slide-4">
+                <div class="slide-header">
+                    <div class="slide-title-area">
+                        <i class="fa-solid fa-circle-xmark" style="color: var(--danger);"></i>
+                        <h2 class="slide-title">ตัวอย่างที่ไม่เหมาะสม</h2>
+                    </div>
+                    <span class="badge-danger"><i class="fa-solid fa-triangle-exclamation"></i> ควรหลีกเลี่ยง</span>
+                </div>
+                <div class="slide-content-grid">
+                    <div class="text-content">
+                        <div class="scenario-box bad">
+                            <div class="scenario-title">👦 เรื่องราวของ "น้องบอล"</div>
+                            <p class="scenario-desc">น้องบอลไม่อยากทำการบ้าน จึงเลือก<strong>แอบลอกคำตอบทั้งหมดจากสมุดของเพื่อน</strong>ในตอนเช้า เมื่อคุณครูถาม น้องบอลตอบไม่ได้เลย เพราะไม่ได้เรียนรู้และไม่ได้ใช้สมองคิดด้วยตัวเอง</p>
+                        </div>
+                        <div class="quote-box" style="background-color: #FFEAE6; border-color: var(--primary-light);">
+                            <i class="fa-solid fa-triangle-exclamation" style="color: var(--danger);"></i>
+                            <p style="color: #C0392B;">"การลอกเพื่อน เป็นการไม่ซื่อสัตย์ต่อตนเองนะเด็กๆ"</p>
+                        </div>
+                    </div>
+                    <div class="illustration-container">
+                        <!-- Cartoon SVG: สมุดจดที่โดนกากบาทสีแดงเตือนใจ และดินสอหน้าเศร้าลอกคำตอบ -->
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="100" cy="100" r="85" fill="#FFF2F2" />
+                            <!-- Warning Icon -->
+                            <g transform="translate(30, 25) scale(0.6)">
+                                <polygon points="30,5 55,50 5,50" fill="#E74C3C" />
+                                <rect x="27" y="20" width="6" height="15" fill="#FFF" />
+                                <circle cx="30" cy="42" r="3.5" fill="#FFF" />
+                            </g>
+                            <!-- Fake Copying Books -->
+                            <rect x="55" y="70" width="80" height="90" rx="8" fill="#BDC3C7" />
+                            <rect x="50" y="65" width="80" height="90" rx="8" fill="#ECF0F1" stroke="#E74C3C" stroke-width="4" />
+                            <!-- Cheating copy lines -->
+                            <line x1="65" y1="85" x2="115" y2="85" stroke="#E74C3C" stroke-width="3" />
+                            <line x1="65" y1="105" x2="115" y2="105" stroke="#E74C3C" stroke-width="3" />
+                            <!-- Big Warning Red Cross -->
+                            <line x1="40" y1="50" x2="160" y2="170" stroke="#C0392B" stroke-width="12" stroke-linecap="round" opacity="0.8" />
+                            <line x1="160" y1="50" x2="40" y2="170" stroke="#C0392B" stroke-width="12" stroke-linecap="round" opacity="0.8" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: ความหมายของการทำเวร -->
+            <div class="slide" id="slide-5">
+                <div class="slide-header">
+                    <div class="slide-title-area">
+                        <i class="fa-solid fa-broom"></i>
+                        <h2 class="slide-title">ความหมายของ "การทำเวร"</h2>
+                    </div>
+                    <span class="slide-badge">หน้าที่ต่อส่วนรวม</span>
+                </div>
+                <div class="slide-content-grid">
+                    <div class="text-content">
+                        <p class="text-lead">🧹 การทำเวร คือ การร่วมมือร่วมใจช่วยกันดูแลและทำความสะอาดห้องเรียนรวมถึงพื้นที่ส่วนรวมให้น่าอยู่ เป็นระเบียบเรียบร้อย</p>
+                        <div class="bullet-container">
+                            <div class="bullet-item positive" style="border-left-color: var(--secondary);">
+                                <i class="fa-solid fa-handshake-angle" style="color: var(--secondary);"></i>
+                                <span><strong>มีน้ำใจเอื้อเฟื้อ:</strong><br> ช่วยแบ่งเบาภาระและช่วยเหลือซึ่งกันและกัน</span>
+                            </div>
+                            <div class="bullet-item positive" style="border-left-color: var(--secondary);">
+                                <i class="fa-solid fa-shield-heart" style="color: var(--secondary);"></i>
+                                <span><strong>รับผิดชอบต่อส่วนรวม:</strong><br> รักษากฎระเบียบและรักสะอาด</span>
+                            </div>
+                            <div class="bullet-item positive" style="border-left-color: var(--secondary);">
+                                <i class="fa-solid fa-sparkles" style="color: var(--secondary);"></i>
+                                <span><strong>🧹ห้องเรียนแสนสะอาด:</strong><br> บรรยากาศสดใส เรียนรู้ได้อย่างมีความสุข</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="illustration-container">
+                        <!-- Cartoon SVG: ไม้กวาดติดหน้าตาน่ารักและถังขยะแสนสุขสะอาดวิบวับ -->
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="animation: float 3s ease-in-out infinite;">
+                            <circle cx="100" cy="100" r="85" fill="#EBF5FB" />
+                            <!-- Bucket Character -->
+                            <rect x="50" y="100" width="55" height="55" rx="10" fill="#3498DB" />
+                            <path d="M 45,95 L 110,95" stroke="#2980B9" stroke-width="6" stroke-linecap="round" />
+                            <circle cx="65" cy="120" r="4" fill="#FFF" />
+                            <circle cx="90" cy="120" r="4" fill="#FFF" />
+                            <path d="M 72,130 Q 77,135 82,130" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round" />
+                            <!-- Broom Character -->
+                            <g transform="translate(60, 10)">
+                                <!-- Handle -->
+                                <rect x="50" y="15" width="8" height="100" rx="4" fill="#F39C12" />
+                                <!-- Broom head -->
+                                <path d="M 30,115 L 78,115 L 88,145 L 20,145 Z" fill="#F1C40F" rx="5" />
+                                <line x1="40" y1="115" x2="35" y2="145" stroke="#D35400" stroke-width="2" />
+                                <line x1="50" y1="115" x2="50" y2="145" stroke="#D35400" stroke-width="2" />
+                                <line x1="60" y1="115" x2="65" y2="145" stroke="#D35400" stroke-width="2" />
+                                <!-- Eyes on Broom -->
+                                <circle cx="45" cy="125" r="3" fill="#3D3D3D" />
+                                <circle cx="63" cy="125" r="3" fill="#3D3D3D" />
+                                <path d="M 50,132 Q 54,135 58,132" fill="none" stroke="#3D3D3D" stroke-width="2" stroke-linecap="round" />
+                            </g>
+                            <!-- Sparkles -->
+                            <path d="M 160,60 L 163,65 L 169,65 L 164,68 L 166,74 L 160,70 L 154,74 L 156,68 L 151,65 L 157,65 Z" fill="#F1C40F" />
+                            <path d="M 40,50 L 42,53 L 47,53 L 43,55 L 44,59 L 40,56 L 36,59 L 37,55 L 33,53 L 38,53 Z" fill="#F1C40F" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: ตัวอย่างสถานการณ์ที่ดีของการทำเวร -->
+            <div class="slide" id="slide-6">
+                <div class="slide-header">
+                    <div class="slide-title-area">
+                        <i class="fa-solid fa-circle-check" style="color: var(--success);"></i>
+                        <h2 class="slide-title">ตัวอย่างสถานการณ์จริง</h2>
+                    </div>
+                    <span class="badge-success"><i class="fa-solid fa-thumbs-up"></i> ตัวอย่างที่ดี</span>
+                </div>
+                <div class="slide-content-grid">
+                    <div class="text-content">
+                        <div class="scenario-box good">
+                            <div class="scenario-title">👦 เรื่องราวของ "น้องภูมิและเพื่อนๆ"</div>
+                            <p class="scenario-desc">เมื่อเสียงระฆังดังหมดเวลาเรียน น้องภูมิและกลุ่มเพื่อนๆ ประจำวันเวร ช่วยกันแบ่งงานอย่างขยันขันแข็ง บางคนช่วยกวาดพื้น บางคนเช็ดโต๊ะ และบางคนนำขยะไปทิ้ง <strong>ทำให้ห้องสะอาดเสร็จอย่างรวดเร็ว</strong>และเต็มไปด้วยความสามัคคี</p>
+                        </div>
+                        <div class="quote-box">
+                            <i class="fa-solid fa-star" style="color: var(--warning);"></i>
+                            <p>"ช่วยกันคนละไม้คนละมือ ห้องเรียนของเราก็น่าอยู่แล้ว!"</p>
+                        </div>
+                    </div>
+                    <div class="illustration-container">
+                        <!-- Cartoon SVG: หน้าต่างห้องเรียนสดใสประกายปิ๊งแวววาว สะอาดสะอ้าน -->
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background -->
+                            <rect x="15" y="15" width="170" height="170" rx="20" fill="#EBF5FB" />
+                            <!-- Clean Window Frame -->
+                            <rect x="40" y="30" width="120" height="120" rx="10" fill="#34495E" />
+                            <!-- Window Glass (Sky inside) -->
+                            <rect x="48" y="38" width="50" height="50" fill="#AED6F1" />
+                            <rect x="102" y="38" width="50" height="50" fill="#AED6F1" />
+                            <rect x="48" y="92" width="50" height="50" fill="#AED6F1" />
+                            <rect x="102" y="92" width="50" height="50" fill="#AED6F1" />
+                            <!-- Light reflection on Glass (shows clean!) -->
+                            <polygon points="55,38 75,38 48,65 48,45" fill="#FFF" opacity="0.5" />
+                            <polygon points="109,38 129,38 102,65 102,45" fill="#FFF" opacity="0.5" />
+                            <polygon points="55,92 75,92 48,119 48,99" fill="#FFF" opacity="0.5" />
+                            <polygon points="109,92 129,92 102,119 102,99" fill="#FFF" opacity="0.5" />
+                            <!-- Clean Sparkles -->
+                            <g transform="translate(110, 65) scale(1.2)" style="animation: bounce 2s infinite ease-in-out;">
+                                <path d="M 15,0 L 18,10 L 28,10 L 20,15 L 23,25 L 15,18 L 7,25 L 10,15 L 2,10 L 12,10 Z" fill="#F1C40F" />
+                            </g>
+                            <g transform="translate(30, 110) scale(0.8)">
+                                <path d="M 15,0 L 18,10 L 28,10 L 20,15 L 23,25 L 15,18 L 7,25 L 10,15 L 2,10 L 12,10 Z" fill="#F1C40F" />
+                            </g>
+                            <!-- Happy Face in Center -->
+                            <circle cx="100" cy="145" r="10" fill="#2ECC71" />
+                            <path d="M 97,143 L 99,145 L 103,141" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: ตัวอย่างที่ไม่ดีของการทำเวร -->
+            <div class="slide" id="slide-7">
+                <div class="slide-header">
+                    <div class="slide-title-area">
+                        <i class="fa-solid fa-circle-xmark" style="color: var(--danger);"></i>
+                        <h2 class="slide-title">ตัวอย่างที่ไม่เหมาะสม</h2>
+                    </div>
+                    <span class="badge-danger"><i class="fa-solid fa-triangle-exclamation"></i> ควรหลีกเลี่ยง</span>
+                </div>
+                <div class="slide-content-grid">
+                    <div class="text-content">
+                        <div class="scenario-box bad">
+                            <div class="scenario-title">👦 เรื่องราวของ "น้องต้น"</div>
+                            <p class="scenario-desc">เมื่อถึงเวลาต้องช่วยทำเวรห้อง แต่น้องต้นอยากไปเล่นสนุกกับกลุ่มเพื่อนๆ นอกห้อง จึง<strong>แอบสะพายกระเป๋าแล้วแอบหนีกลับบ้านทันที</strong> ปล่อยให้เพื่อนคนอื่นต้องทำงานเหนื่อยแทน</p>
+                        </div>
+                        <div class="quote-box" style="background-color: #FFEAE6; border-color: var(--primary-light);">
+                            <i class="fa-solid fa-circle-exclamation" style="color: var(--danger);"></i>
+                            <p style="color: #C0392B;">"การหนีเวร </strong><br> เป็นพฤติกรรมที่ไม่รับผิดชอบและเอาเปรียบเพื่อนๆ"</p>
+                        </div>
+                    </div>
+                    <div class="illustration-container">
+                        <!-- Cartoon SVG: รูปสนามบอลและสิ่งสกปรกที่โดนทิ้งไว้ / ลูกฟุตบอลเด้งหนีหน้าที -->
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="100" cy="100" r="85" fill="#FADBD8" />
+                            <!-- Football (Sport theme that tempts the student to escape) -->
+                            <circle cx="100" cy="110" r="40" fill="#FFF" stroke="#34495E" stroke-width="4" />
+                            <!-- Soccer ball pentagon pattern -->
+                            <polygon points="100,85 115,95 110,115 90,115 85,95" fill="#34495E" />
+                            <line x1="100" y1="85" x2="100" y2="70" stroke="#34495E" stroke-width="3" />
+                            <line x1="115" y1="95" x2="132" y2="90" stroke="#34495E" stroke-width="3" />
+                            <line x1="110" y1="115" x2="125" y2="130" stroke="#34495E" stroke-width="3" />
+                            <line x1="90" y1="115" x2="75" y2="130" stroke="#34495E" stroke-width="3" />
+                            <line x1="85" y1="95" x2="68" y2="90" stroke="#34495E" stroke-width="3" />
+                            <!-- Dust clouds representing leaving in a rush -->
+                            <path d="M 35,140 Q 20,120 40,110 Q 55,100 60,125 Q 70,145 35,140 Z" fill="#BDC3C7" opacity="0.7" />
+                            <!-- Warning Warning Red Cross -->
+                            <line x1="40" y1="50" x2="160" y2="170" stroke="#E74C3C" stroke-width="10" stroke-linecap="round" />
+                            <line x1="160" y1="50" x2="40" y2="170" stroke="#E74C3C" stroke-width="10" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: สรุปความรู้ -->
+            <div class="slide" id="slide-8">
+                <div class="slide-header">
+                    <div class="slide-title-area">
+                        <i class="fa-solid fa-medal" style="color: var(--warning);"></i>
+                        <h2 class="slide-title">สรุปความรู้: เด็กดีต้านทุจริต 🌟</h2>
+                    </div>
+                    <span class="slide-badge">สิ่งที่ควรจดจำ</span>
+                </div>
+                <div class="summary-grid">
+                    <div class="summary-card hw">
+                        <h3>📝 การทำการบ้าน</h3>
+                        <ul class="summary-list">
+                            <li><i class="fa-solid fa-circle-check"></i> ทำงานด้วยตนเอง</li>
+                            <li><i class="fa-solid fa-circle-check"></i> ไม่ลอกคำตอบเพื่อน</li>
+                            <li><i class="fa-solid fa-circle-check"></i> ส่งการบ้านให้ตรงเวลา</li>
+                            <li><i class="fa-solid fa-circle-check"></i> ซื่อสัตย์ในความรู้ของตน</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card duty">
+                        <h3>🧹 การทำเวร</h3>
+                        <ul class="summary-list">
+                            <li><i class="fa-solid fa-circle-check" style="color: var(--secondary);"></i> ร่วมใจทำความสะอาด</li>
+                            <li><i class="fa-solid fa-circle-check" style="color: var(--secondary);"></i> ไม่ละทิ้งหน้าที่ ไม่แอบหนี</li>
+                            <li><i class="fa-solid fa-circle-check" style="color: var(--secondary);"></i> รับผิดชอบงานที่ได้รับมอบ</li>
+                            <li><i class="fa-solid fa-circle-check" style="color: var(--secondary);"></i> ดูแลรักษาสิ่งของส่วนรวม</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="quote-box" style="margin-top: 5px; background-color: #E8F8F5; border-color: var(--success); justify-content: center;">
+                    <!-- Small Inline Gold Medal SVG -->
+                    <svg viewBox="0 0 100 50" style="width: 50px; height: 35px; margin-right: 10px;">
+                        <circle cx="50" cy="20" r="18" fill="#F1C40F" />
+                        <polygon points="40,15 60,15 50,35" fill="#E74C3C" />
+                        <!-- Ribbon -->
+                        <path d="M 32,2 A 20,20 0 0,1 68,2" fill="none" stroke="#E74C3C" stroke-width="5" />
+                    </svg>
+                    <p style="color: #117A65; font-size: 1.25rem;">"ความดีและหัวใจที่ซื่อสัตย์ เริ่มต้นง่ายๆ ที่ตัวเราเอง"</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: คำถามชวนคิดก่อนทำใบงาน -->
+            <div class="slide" id="slide-9">
+                <div class="slide-header">
+                    <div class="slide-title-area">
+                        <i class="fa-solid fa-comments" style="color: var(--secondary);"></i>
+                        <h2 class="slide-title">ชวนคิด ชวนคุย ก่อนทำใบงาน 💭</h2>
+                    </div>
+                    <span class="slide-badge" style="background-color: var(--secondary); color: white;">มาคุยกันเถอะ</span>
+                </div>
+                <div class="qa-grid">
+                    <div class="qa-card">
+                        <div class="qa-number">1</div>
+                        <div class="qa-text">ถ้านักเรียนทำการบ้านข้อนั้นไม่ได้จริงๆ นักเรียนควรทำอย่างไรดี?</div>
+                    </div>
+                    <div class="qa-card">
+                        <div class="qa-number">2</div>
+                        <div class="qa-text">เพราะอะไรเราจึงไม่ควรลอกการบ้านเพื่อน? มีข้อเสียอย่างไรบ้าง?</div>
+                    </div>
+                    <div class="qa-card">
+                        <div class="qa-number">3</div>
+                        <div class="qa-text">การฝึกทำการบ้านด้วยตัวเอง ส่งผลดีอย่างไรต่อตัวเราในวันหน้า?</div>
+                    </div>
+                    <div class="qa-card">
+                        <div class="qa-number">4</div>
+                        <div class="qa-text">ถ้าพบว่าเพื่อนร่วมกลุ่มเวรไม่ยอมช่วยทำงาน นักเรียนจะชวนเพื่อนคุยอย่างไรดี?</div>
+                    </div>
+                    <div class="qa-card">
+                        <div class="qa-number">5</div>
+                        <div class="qa-text">ความสามัคคีร่วมกันทำเวรห้องเรียน ส่งผลดีต่อโรงเรียนอย่างไรบ้าง?</div>
+                    </div>
+                    <div class="qa-card">
+                        <div class="qa-number">6</div>
+                        <div class="qa-text">ระหว่างเด็กที่เก่งจากการลอก กับเด็กที่สู้ทำเองแต่ซื่อสัตย์ นักเรียนอยากเป็นแบบไหน?</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: เตรียมพร้อมทำใบงาน -->
+            <div class="slide" id="slide-10">
+                <div class="slide-cover">
+                    <div class="cover-badge" style="background-color: var(--success); box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);">ใบงานแสนสนุก</div>
+                    <h1 class="cover-title" style="color: var(--success); text-shadow: 3px 3px 0px #E8F8F5;">พร้อมลุยทำใบงานแล้วหรือยัง?</h1>
+                    
+                    <div class="bullet-container" style="flex-direction: row; gap: 20px; justify-content: center; width: 100%; margin-top: 15px;">
+                        <div class="bullet-item positive" style="border-left-color: var(--success); font-weight: bold;">
+                            <i class="fa-solid fa-book-open"></i> <span>ตั้งใจอ่านกติกา</span>
+                        </div>
+                        <div class="bullet-item positive" style="border-left-color: var(--success); font-weight: bold;">
+                            <i class="fa-solid fa-lightbulb"></i> <span>คิดด้วยตนเอง</span>
+                        </div>
+                        <div class="bullet-item positive" style="border-left-color: var(--success); font-weight: bold;">
+                            <i class="fa-solid fa-pen-nib"></i> <span>ตอบอย่างซื่อสัตย์</span>
+                        </div>
+                    </div>
+
+                    <!-- Superhero Pencil Cartoon SVG: ดินสอผู้พิทักษ์ความดีน่ารักๆ -->
+                    <div style="width: 100%; max-width: 250px; height: 130px; display: flex; justify-content: center; align-items: center; margin-top: 10px;">
+                        <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="animation: bounce 2s infinite ease-in-out;">
+                            <!-- Red Cape of Superhero -->
+                            <path d="M 70,55 L 40,80 Q 55,90 80,75 Z" fill="#E74C3C" />
+                            <!-- Pencil Body -->
+                            <rect x="75" y="25" width="60" height="30" rx="5" fill="#F1C40F" transform="rotate(-15, 105, 40)" />
+                            <!-- Wood Point -->
+                            <polygon points="128,21 150,30 125,48" fill="#F39C12" />
+                            <!-- Lead Tip -->
+                            <polygon points="140,26 150,30 138,36" fill="#2C3E50" />
+                            <!-- Eraser End -->
+                            <rect x="63" y="31" width="15" height="30" rx="3" fill="#FF8787" transform="rotate(-15, 105, 40)" />
+                            <!-- Silver ring -->
+                            <rect x="73" y="30" width="6" height="30" fill="#BDC3C7" transform="rotate(-15, 105, 40)" />
+                            <!-- Eyes & Smile -->
+                            <circle cx="102" cy="35" r="3" fill="#2C3E50" />
+                            <circle cx="115" cy="31" r="3" fill="#2C3E50" />
+                            <path d="M 106,42 Q 110,45 114,40" fill="none" stroke="#2C3E50" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+
+                    <div class="quote-box" style="margin-top: 15px; border-color: var(--success); background-color: #EBFDF4; border-radius: 20px;">
+                        <i class="fa-solid fa-face-laugh-beam" style="color: var(--success); font-size: 1.8rem;"></i>
+                        <p style="color: #27AE60; font-size: 1.35rem; font-family: 'Mali', cursive;">"เด็กดี ไม่โกง ซื่อสัตย์ และรับผิดชอบเสมอนะคะเด็กๆ"</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="slide-controls">
+            <button class="btn-nav" id="btn-prev" disabled>
+                <i class="fa-solid fa-circle-arrow-left"></i> ย้อนกลับ
+            </button>
+            <div class="slide-indicators" id="indicators">
+                <!-- Indicators will be generated dynamically by JavaScript -->
+            </div>
+            <button class="btn-nav" id="btn-next">
+                ถัดไป <i class="fa-solid fa-circle-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript For Slide Navigation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+            let currentSlideIndex = 0;
+
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const progressBar = document.getElementById('progress-bar');
+            const indicatorsContainer = document.getElementById('indicators');
+
+            // สร้างปุ่มนำทางตุ่มกลมๆ ด้านล่าง
+            for (let i = 0; i < totalSlides; i++) {
+                const indicator = document.createElement('div');
+                indicator.classList.add('indicator');
+                if (i === 0) indicator.classList.add('active');
+                indicator.addEventListener('click', () => {
+                    goToSlide(i);
+                });
+                indicatorsContainer.appendChild(indicator);
+            }
+
+            const indicators = document.querySelectorAll('.indicator');
+
+            function updateControls() {
+                btnPrev.disabled = currentSlideIndex === 0;
+                
+                if (currentSlideIndex === totalSlides - 1) {
+                    btnNext.innerHTML = 'เริ่มใหม่ <i class="fa-solid fa-rotate-left"></i>';
+                } else {
+                    btnNext.innerHTML = 'ถัดไป <i class="fa-solid fa-circle-arrow-right"></i>';
+                }
+
+                // ขยับแท่ง Progress Bar ตามสไลด์ที่เลือก
+                const progressPercentage = ((currentSlideIndex + 1) / totalSlides) * 100;
+                progressBar.style.width = `${progressPercentage}%`;
+
+                // เปลี่ยนสัญลักษณ์ Active ตุ่มนำทาง
+                indicators.forEach((indicator, index) => {
+                    if (index === currentSlideIndex) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+
+            function goToSlide(index) {
+                slides[currentSlideIndex].classList.remove('active');
+                currentSlideIndex = index;
+                slides[currentSlideIndex].classList.add('active');
+                
+                updateControls();
+            }
+
+            // รองรับคลิกปุ่มซ้าย-ขวา
+            btnPrev.addEventListener('click', () => {
+                if (currentSlideIndex > 0) {
+                    goToSlide(currentSlideIndex - 1);
+                }
+            });
+
+            btnNext.addEventListener('click', () => {
+                if (currentSlideIndex < totalSlides - 1) {
+                    goToSlide(currentSlideIndex + 1);
+                } else {
+                    goToSlide(0); // วนกลับหน้าปกใหม่
+                }
+            });
+
+            // ตั้งค่าเริ่มต้นของปุ่มนำทาง
+            updateControls();
+        });
+    </script>
+</body>
+</html>
